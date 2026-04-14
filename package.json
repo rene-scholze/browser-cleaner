@@ -1,0 +1,15 @@
+{
+  "name": "browser-cleaner",
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-packager . Cleaner --platform=darwin --arch=arm64 --overwrite",
+    "dmg": "electron-installer-dmg Cleaner-darwin-arm64/Cleaner.app Cleaner --out=release"
+  },
+  "devDependencies": {
+    "electron": "^30.5.1",
+    "electron-installer-dmg": "^5.0.0",
+    "electron-packager": "^17.1.1"
+  }
+}
