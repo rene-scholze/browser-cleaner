@@ -5,6 +5,9 @@ on:
     tags:
       - "v*"
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: macos-latest
@@ -12,22 +15,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version: 20
 
-      - name: Install dependencies
-        run: npm install
+      - run: npm install
 
-      - name: Install dmg tool globally
-        run: npm install -g electron-installer-dmg electron-packager
+      - run: npx electron-packager . Cleaner --platform=darwin --arch=arm64 --overwrite
 
-      - name: Build app
-        run: npx electron-packager . Cleaner --platform=darwin --arch=arm64 --overwrite
-
-      - name: Create DMG
-        run: npx electron-installer-dmg Cleaner-darwin-arm64/Cleaner.app Cleaner --out=release
+      - run: npx electron-installer-dmg Cleaner-darwin-arm64/Cleaner.app Cleaner --out=release
 
       - name: Upload Release
         uses: softprops/action-gh-release@v2
