@@ -5,27 +5,33 @@ on:
     tags:
       - "v*"
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
 jobs:
   build:
     runs-on: macos-latest
 
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node
+      - name: Setup Node.js 24
         uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version: 24
 
       - name: Install dependencies
         run: npm install
 
+      - name: Install build tools
+        run: npm install -g electron-packager electron-installer-dmg
+
       - name: Build Electron app
-        run: npm run build
+        run: npx electron-packager . Cleaner --platform=darwin --arch=arm64 --overwrite
 
       - name: Create DMG
-        run: npm run dmg
+        run: npx electron-installer-dmg Cleaner-darwin-arm64/Cleaner.app Cleaner --out=release
 
       - name: Upload Release
         uses: softprops/action-gh-release@v2
