@@ -10,8 +10,7 @@ jobs:
     runs-on: macos-latest
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -21,11 +20,14 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Build Electron app
-        run: npm run build
+      - name: Install dmg tool globally
+        run: npm install -g electron-installer-dmg electron-packager
+
+      - name: Build app
+        run: npx electron-packager . Cleaner --platform=darwin --arch=arm64 --overwrite
 
       - name: Create DMG
-        run: npm run dmg
+        run: npx electron-installer-dmg Cleaner-darwin-arm64/Cleaner.app Cleaner --out=release
 
       - name: Upload Release
         uses: softprops/action-gh-release@v2
